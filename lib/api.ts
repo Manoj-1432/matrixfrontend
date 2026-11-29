@@ -107,6 +107,8 @@ export type CheckoutConfig = {
   tpms_charge: number;
   currency: string;
   min_fitting_date: string;
+  /** First date with a bookable fitting slot (null if none in the next 3 weeks) */
+  next_fitting_date?: string | null;
 };
 
 export type Order = {

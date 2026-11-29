@@ -46,7 +46,8 @@ function TyresInner() {
       .then(setOptions)
       .catch(() => null);
     api.get<CheckoutConfig>('/api/public/checkout-config')
-      .then(c => setFitFrom(c.min_fitting_date ?? null))
+      // First date with a free, bookable slot (not just "tomorrow"); hidden if none
+      .then(c => setFitFrom(c.next_fitting_date ?? null))
       .catch(() => null);
   }, []);
 
