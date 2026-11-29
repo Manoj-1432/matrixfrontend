@@ -112,6 +112,45 @@ function CheckoutInner() {
     finally { setCalcDelivery(false); }
   }
 
+  // ── Find address (postcode → list of addresses) ──
+  type FoundAddress = { line1: string; town: string; postcode: string; label: string };
+  const [addresses, setAddresses] = useState<FoundAddress[]>([]);
+  const [lookingUp, setLookingUp] = useState(false);
+  const [lookupMsg, setLookupMsg] = useState<{ text: string; ok: boolean } | null>(null);
+  const streetRef = useRef<HTMLInputElement>(null);
+
+  async function findAddress() {
+    const pc = form.postcode.trim();
+    if (pc.replace(/\s/g, '').length < 5) return;
+    setLookingUp(true); setLookupMsg(null); setAddresses([]);
+    try {
+      const d = await api.get<{ postcode: string; town: string | null; addresses: FoundAddress[]; address_list_available: boolean }>(
+        `/api/public/postcode-lookup/${encodeURIComponent(pc)}`,
+      );
+      // Tidy the postcode (re-checks the delivery charge) and fill the town
+      set('postcode', d.postcode);
+      if (d.town) setForm(f => ({ ...f, city: d.town ?? f.city }));
+      if (d.addresses.length > 0) {
+        setAddresses(d.addresses);
+        setLookupMsg({ text: 'Now choose your address from the list below.', ok: true });
+      } else {
+        setLookupMsg({ text: `✓ ${d.postcode}${d.town ? `, ${d.town}` : ''} — now enter your house number and street below.`, ok: true });
+        streetRef.current?.focus();
+      }
+    } catch (e: unknown) {
+      setLookupMsg({ text: (e as { message?: string })?.message ?? "We couldn't look up that postcode — please type your address below.", ok: false });
+    } finally { setLookingUp(false); }
+  }
+
+  function pickAddress(value: string) {
+    if (value === 'manual') { streetRef.current?.focus(); return; }
+    const a = addresses[Number(value)];
+    if (!a) return;
+    setForm(f => ({ ...f, address: a.line1, city: a.town || f.city }));
+    if (a.postcode && a.postcode !== form.postcode) set('postcode', a.postcode);
+    setLookupMsg({ text: '✓ Address selected — you can edit it below if needed.', ok: true });
+  }
+
   function applyCoupon() {
     if (!coupon.trim()) return;
     setCouponMsg({ text: 'Coupon will be applied at checkout', ok: true });
@@ -239,22 +278,14 @@ function CheckoutInner() {
                 Fitting Address
               </h2>
               <div className="flex flex-col gap-3">
+                {/* Postcode first → Find address → pick the house from the list */}
                 <div>
-                  <label className={LABEL}>Street Address *</label>
-                  <input type="text" required value={form.address} placeholder="123 High Street" onChange={e => set('address', e.target.value)} className={INPUT + err('address')} />
-                  {fieldErrors.address && <p className="text-xs text-red-500 mt-1">{fieldErrors.address[0]}</p>}
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className={LABEL}>City *</label>
-                    <input type="text" required value={form.city} placeholder="Coventry" onChange={e => set('city', e.target.value)} className={INPUT + err('city')} />
-                    {fieldErrors.city && <p className="text-xs text-red-500 mt-1">{fieldErrors.city[0]}</p>}
-                  </div>
-                  <div>
-                    <label className={LABEL}>Postcode *</label>
-                    <div className="relative">
-                      <input type="text" required value={form.postcode} placeholder="CV1 1AA"
-                        onChange={e => set('postcode', e.target.value)}
+                  <label className={LABEL} htmlFor="postcode">Postcode *</label>
+                  <div className="flex gap-2">
+                    <div className="relative flex-1">
+                      <input id="postcode" type="text" required value={form.postcode} placeholder="e.g. CV2 2SB" autoComplete="postal-code"
+                        onChange={e => set('postcode', e.target.value.toUpperCase())}
+                        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); findAddress(); } }}
                         className={INPUT + err('postcode')} />
                       {calculatingDelivery && (
                         <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -262,21 +293,52 @@ function CheckoutInner() {
                         </div>
                       )}
                     </div>
-                    {fieldErrors.postcode && <p className="text-xs text-red-500 mt-1">{fieldErrors.postcode[0]}</p>}
-                    {!calculatingDelivery && outOfRange && (
-                      <p className="text-xs text-red-600 font-medium mt-1">
-                        ✗ Sorry, we don't currently cover this area. Please call us to arrange.
-                      </p>
-                    )}
-                    {!calculatingDelivery && deliveryError && (
-                      <p className="text-xs text-red-500 mt-1">✗ {deliveryError}</p>
-                    )}
-                    {deliveryFee !== null && !calculatingDelivery && !outOfRange && (
-                      <p className="text-xs text-green-600 font-medium mt-1">
-                        ✓ Delivery charge: {deliveryFee === 0 ? 'Free' : `£${deliveryFee.toFixed(2)}`}
-                      </p>
-                    )}
+                    <button type="button" onClick={findAddress}
+                      disabled={lookingUp || form.postcode.replace(/\s/g, '').length < 5}
+                      className="shrink-0 text-white font-bold px-5 rounded-xl text-sm transition-all disabled:opacity-50"
+                      style={{ background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)' }}>
+                      {lookingUp ? 'Finding…' : 'Find address'}
+                    </button>
                   </div>
+                  {fieldErrors.postcode && <p className="text-xs text-red-500 mt-1">{fieldErrors.postcode[0]}</p>}
+                  {lookupMsg && <p className={`text-xs mt-1 ${lookupMsg.ok ? 'text-slate-600' : 'text-red-600'}`}>{lookupMsg.text}</p>}
+                  {!calculatingDelivery && outOfRange && (
+                    <p className="text-xs text-red-600 font-medium mt-1">
+                      ✗ Sorry, we don&apos;t currently cover this area. Please call us to arrange.
+                    </p>
+                  )}
+                  {!calculatingDelivery && deliveryError && (
+                    <p className="text-xs text-red-500 mt-1">✗ {deliveryError}</p>
+                  )}
+                  {deliveryFee !== null && !calculatingDelivery && !outOfRange && (
+                    <p className="text-xs text-green-600 font-medium mt-1">
+                      ✓ Delivery charge: {deliveryFee === 0 ? 'Free' : `£${deliveryFee.toFixed(2)}`}
+                    </p>
+                  )}
+                </div>
+
+                {addresses.length > 0 && (
+                  <div>
+                    <label className={LABEL} htmlFor="address-select">Select your address</label>
+                    <select id="address-select" defaultValue="" onChange={e => pickAddress(e.target.value)} className={INPUT + ' cursor-pointer'}>
+                      <option value="" disabled>{addresses.length} addresses found — choose yours</option>
+                      {addresses.map((a, i) => <option key={i} value={i}>{a.label}</option>)}
+                      <option value="manual">My address isn&apos;t listed — I&apos;ll type it</option>
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  <label className={LABEL} htmlFor="street">Street Address *</label>
+                  <input id="street" ref={streetRef} type="text" required value={form.address} placeholder="House number and street, e.g. 17 Flora Road" autoComplete="address-line1"
+                    onChange={e => set('address', e.target.value)} className={INPUT + err('address')} />
+                  {fieldErrors.address && <p className="text-xs text-red-500 mt-1">{fieldErrors.address[0]}</p>}
+                </div>
+                <div>
+                  <label className={LABEL} htmlFor="city">Town / City *</label>
+                  <input id="city" type="text" required value={form.city} placeholder="Coventry" autoComplete="address-level2"
+                    onChange={e => set('city', e.target.value)} className={INPUT + err('city')} />
+                  {fieldErrors.city && <p className="text-xs text-red-500 mt-1">{fieldErrors.city[0]}</p>}
                 </div>
               </div>
             </div>
