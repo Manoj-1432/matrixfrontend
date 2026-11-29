@@ -109,6 +109,8 @@ export type CheckoutConfig = {
   min_fitting_date: string;
   /** First date with a bookable fitting slot (null if none in the next 3 weeks) */
   next_fitting_date?: string | null;
+  /** Free battery check tick box shown at checkout (Admin → Settings on/off) */
+  battery_check_enabled?: boolean;
 };
 
 export type Order = {
@@ -127,6 +129,8 @@ export type Order = {
   tyre_quantity: number;
   /** Every tyre in the order (one entry per tyre type) */
   items?: OrderTyreLine[];
+  /** Customer asked for the free battery check */
+  battery_check?: boolean;
   vehicle_registration?: string;
   vehicle_make?: string;
   vehicle_model?: string;

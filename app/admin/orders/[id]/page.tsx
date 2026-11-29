@@ -12,6 +12,7 @@ type Order = {
   amount: number; payment_provider?: string; paid_at?: string;
   tyre_brand?: string; tyre_model?: string; tyre_size?: string; tyre_quantity?: number;
   items?: OrderTyreLine[];
+  battery_check?: boolean;
   vehicle_registration?: string; vehicle_make?: string; vehicle_model?: string;
   service_type?: string; fitting_date?: string; notes?: string;
   coupon_code?: string; created_at: string;
@@ -182,6 +183,13 @@ export default function AdminOrderDetailPage() {
                 <div>
                   <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Vehicle</p>
                   <p className="text-slate-800 font-semibold">{[order.vehicle_make, order.vehicle_model].filter(Boolean).join(' ')}</p>
+                </div>
+              )}
+              {order.battery_check && (
+                <div className="col-span-full">
+                  <span className="inline-flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 text-xs font-bold px-3 py-1.5 rounded-full">
+                    🔋 Free battery check requested
+                  </span>
                 </div>
               )}
               {orderTyreLines(order).length > 0 && (

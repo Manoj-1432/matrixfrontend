@@ -52,6 +52,7 @@ function CheckoutInner() {
   const [error, setError]             = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [tpmsSelected, setTpmsSelected] = useState(false);
+  const [batteryCheck, setBatteryCheck] = useState(false);
 
   useEffect(() => {
     api.get<CheckoutConfig>('/api/public/checkout-config').then(setConfig).catch(() => null);
@@ -131,6 +132,7 @@ function CheckoutInner() {
         fitting_date: fittingDate,
         items: lines.map(l => ({ tyre_id: l.tyre_id, quantity: l.qty })),
         include_tpms: tpmsSelected,
+        include_battery_check: !!config?.battery_check_enabled && batteryCheck,
         coupon_code: coupon || undefined,
       });
       const orderId = order.order.id;
@@ -381,6 +383,16 @@ function CheckoutInner() {
                       <span className="text-slate-600 text-sm">TPMS Diagnostic <span className="text-xs text-slate-400">(optional)</span></span>
                     </label>
                     <span className="font-semibold text-slate-800">£{tpmsRate.toFixed(2)}</span>
+                  </div>
+                )}
+                {config?.battery_check_enabled && (
+                  <div className="flex items-center justify-between py-1">
+                    <label className="flex items-center gap-2 cursor-pointer select-none">
+                      <input type="checkbox" checked={batteryCheck} onChange={e => setBatteryCheck(e.target.checked)}
+                        className="w-4 h-4 rounded border-slate-300 accent-blue-600 cursor-pointer" />
+                      <span className="text-slate-600 text-sm">Battery Check <span className="text-xs text-slate-400">(optional)</span></span>
+                    </label>
+                    <span className="font-bold text-green-600">FREE</span>
                   </div>
                 )}
                 {deliveryFee !== null && (

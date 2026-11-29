@@ -15,6 +15,7 @@ type Settings = {
   platform_fee: number | string;
   tpms_charge_enabled: boolean;
   tpms_charge: number | string;
+  battery_check_enabled: boolean;
   currency: string;
   min_fitting_date: number | string;
   smtp_enabled: boolean;
@@ -31,7 +32,7 @@ const DEFAULTS: Settings = {
   business_name: '', phone: '', email: '', address: '', business_postcode: '',
   vat_enabled: false, vat_percentage: 20,
   platform_fee_enabled: false, platform_fee: 0,
-  tpms_charge_enabled: false, tpms_charge: 0,
+  tpms_charge_enabled: false, tpms_charge: 0, battery_check_enabled: true,
   currency: 'GBP', min_fitting_date: 1,
   smtp_enabled: false, smtp_host: '', smtp_port: 587, smtp_username: '',
   smtp_password: '', smtp_encryption: 'tls', smtp_from_email: '', smtp_from_name: '',
@@ -108,6 +109,7 @@ export default function SettingsPage() {
         platform_fee: data.platform_fee ?? 0,
         tpms_charge_enabled: data.tpms_charge_enabled === '1',
         tpms_charge: data.tpms_charge ?? 0,
+        battery_check_enabled: data.battery_check_enabled === '1',
         currency: data.currency ?? 'GBP',
       });
       })
@@ -138,6 +140,7 @@ export default function SettingsPage() {
         platform_fee: Number(settings.platform_fee),
         tpms_charge_enabled: settings.tpms_charge_enabled,
         tpms_charge: Number(settings.tpms_charge),
+        battery_check_enabled: settings.battery_check_enabled,
         currency: settings.currency,
       };
       await adminApi.put('/api/admin/settings', payload);
@@ -236,6 +239,13 @@ export default function SettingsPage() {
                 onChange={e => upd('tpms_charge', e.target.value)} className={INPUT} />
             </Field>
           )}
+        </div>
+
+        <div className="p-4 bg-slate-50 rounded-xl flex flex-col gap-2">
+          <Toggle value={settings.battery_check_enabled} onChange={v => upd('battery_check_enabled', v)} label="Offer Free Battery Check at checkout" />
+          <p className="text-xs text-slate-500">
+            When on, customers see a free &quot;Battery check&quot; tick box at checkout. It&apos;s shown on the order, WhatsApp alert, email and invoice.
+          </p>
         </div>
       </SectionCard>
 

@@ -78,6 +78,7 @@ function SuccessInner() {
                 {([
                   ['Order Reference', order.order_ref ?? `#ORD-${String(order.id).padStart(4,'0')}`],
                   ...orderTyreLines(order).map(l => ['Tyre', `${tyreLineName(l)} · ${l.tyre_size ?? ''} × ${l.quantity}`] as [string, string]),
+                  ...(order.battery_check ? [['Battery Check', 'Free — included'] as [string, string]] : []),
                   ...(order.vehicle_registration ? [['Vehicle', order.vehicle_registration] as [string, string]] : []),
                   ['Fitting Date', fmt(order.fitting_date)],
                   ['Total Paid', `£${Number(order.amount).toFixed(2)}`],
