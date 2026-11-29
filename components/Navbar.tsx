@@ -43,32 +43,35 @@ export default function Navbar() {
   return (
     <header className="w-full">
       {/* Announcement bar */}
-      <div className="bg-[#0a1628] text-white text-xs py-2 px-4 border-b border-white/5">
+      <div className="bg-[#0a1628] text-white text-[13px] sm:text-sm md:text-[15px] py-2.5 md:py-3 px-4 border-b border-white/5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap scrollbar-none">
-            <span className="flex items-center gap-1.5 text-blue-200/80">
-              <svg className="w-3 h-3 text-green-400 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+          <div className="flex items-center gap-6 md:gap-8 overflow-x-auto whitespace-nowrap scrollbar-none">
+            <span className="flex items-center gap-2 text-blue-100">
+              <svg className="w-4 h-4 text-green-400 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
               </svg>
-              <Link href="/roadside-assistance" className="hover:text-white hover:underline">24/7 Mobile Tyres &amp; Roadside Assistance</Link>
+              <Link href="/roadside-assistance" className="hover:text-white hover:underline">
+                <span className="sm:hidden">24/7 Tyres &amp; Roadside</span>
+                <span className="hidden sm:inline">24/7 Mobile Tyres &amp; Roadside Assistance</span>
+              </Link>
             </span>
-            <span className="hidden sm:flex items-center gap-1.5 text-blue-200/80">
-              <svg className="w-3 h-3 text-blue-400 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+            <span className="hidden sm:flex items-center gap-2 text-blue-100">
+              <svg className="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-              Coventry &amp; 15-mile radius
+              Coventry &amp; 20-mile radius
             </span>
-            <span className="hidden md:flex items-center gap-1.5 text-blue-200/80">
-              <svg className="w-3 h-3 text-yellow-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <span className="hidden md:flex items-center gap-2 text-blue-100">
+              <svg className="w-4 h-4 text-yellow-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
               </svg>
               <span className="text-yellow-400 font-semibold">5.0 Rated</span>
-              <span className="text-blue-200/60">· Open 24/7</span>
+              <span className="text-blue-200/80">· Open 24/7</span>
             </span>
           </div>
           <a href={`tel:${PHONE}`}
-            className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-4 py-1.5 rounded-full text-[11px] tracking-wider transition-all duration-200 hover:shadow-lg hover:shadow-green-500/30">
-            CALL NOW
+            className="shrink-0 bg-green-500 hover:bg-green-400 text-white font-bold px-4 sm:px-5 py-2 rounded-full text-xs md:text-sm tracking-wider whitespace-nowrap transition-all duration-200 hover:shadow-lg hover:shadow-green-500/30">
+            CALL NOW<span className="hidden lg:inline"> · {PHONE}</span>
           </a>
         </div>
       </div>

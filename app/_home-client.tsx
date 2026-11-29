@@ -49,7 +49,7 @@ const TRUST = [
   { icon: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z', title: '5.0 ★ Rated', desc: 'Consistently rated 5 stars by our customers across Coventry and beyond.' },
   { icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z', title: 'Fast Response', desc: 'We aim to reach you within 60 minutes for emergency callouts.' },
   { icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z', title: 'Open 24/7', desc: 'Day or night, 365 days a year including bank holidays. We work around you.' },
-  { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', title: '15-Mile Radius', desc: 'We cover Coventry and all towns within 15 miles — home, work or roadside.' },
+  { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', title: '20-Mile Radius', desc: 'We cover Coventry and all towns within 20 miles — home, work or roadside.' },
 ];
 
 // Each links to its own area page (helps customers and search engines find them)
@@ -76,7 +76,7 @@ const FAQS = [
   { q: 'How do I know which tyres fit my car?', a: 'Simply enter your vehicle registration and we instantly identify the correct tyre size for your car. You can also find the size printed on your existing tyres or in your vehicle handbook.' },
   { q: 'Do you offer emergency tyre fitting?', a: "Yes — 24/7. If you have a flat tyre, puncture or blowout, call or WhatsApp us and we aim to reach you within 30–60 minutes anywhere in our Coventry coverage area, with no callout fee." },
   { q: 'Can you fit tyres the same day?', a: "In many cases yes. For same-day or emergency fitting, call or WhatsApp us directly and we'll do everything we can to get to you quickly." },
-  { q: 'What areas do you cover?', a: 'We cover Coventry and all surrounding towns within a 15-mile radius, including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.' },
+  { q: 'What areas do you cover?', a: 'We cover Coventry and all surrounding towns within a 20-mile radius, including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.' },
   { q: 'Do you carry budget, mid-range and premium tyres?', a: 'Yes — we stock a wide range from leading brands like Michelin, Continental and Pirelli down to quality budget options, so you can choose what suits your budget.' },
   { q: 'What is a TPMS sensor and do I need one?', a: 'TPMS (Tyre Pressure Monitoring System) sensors are fitted to most cars made after 2014. After a tyre change the sensor must be reset or replaced — we carry out this service as standard.' },
 ];
@@ -463,7 +463,7 @@ export default function Home() {
           <span className="inline-block bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full mb-4">Coverage</span>
           <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-3 tracking-tight">Areas We Cover</h2>
           <p className="text-slate-500 text-sm mb-10 max-w-xs mx-auto">
-            Mobile tyre fitting within 15 miles of Coventry. Not sure?{' '}
+            Mobile tyre fitting within 20 miles of Coventry. Not sure?{' '}
             <a href={`tel:${PHONE}`} className="text-blue-600 font-semibold hover:underline">Just call us.</a>
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-8">

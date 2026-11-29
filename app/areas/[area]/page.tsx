@@ -143,7 +143,7 @@ const AREAS: Record<string, AreaData> = {
     landmarks: ['Hinckley Town Centre', 'Hinckley & Bosworth Borough Council', 'Triumph Motorcycles HQ', 'Hinckley Station', 'Sketchley Grange'],
     neighbourhoods: ['Hinckley Town Centre', 'Burbage', 'Barwell', 'Earl Shilton', 'Sketchley', 'Dodwells', 'Hollycroft'],
     faqs: [
-      { q: 'Do you cover Hinckley even though it\'s in Leicestershire?', a: 'Yes — Hinckley is within our 15-mile radius from Coventry, so we cover the LE10 postcode area including Burbage and Barwell.' },
+      { q: 'Do you cover Hinckley even though it\'s in Leicestershire?', a: 'Yes — Hinckley is within our 20-mile radius from Coventry, so we cover the LE10 postcode area including Burbage and Barwell.' },
       { q: 'How long to reach Hinckley from your base?', a: 'Hinckley is about 14 miles away. We typically arrive within 50–65 minutes.' },
       { q: 'Can you fit tyres in Burbage or Earl Shilton?', a: 'Yes — Burbage, Earl Shilton and all surrounding areas around Hinckley are within our coverage.' },
     ],
@@ -197,7 +197,7 @@ const AREAS: Record<string, AreaData> = {
     landmarks: ['Coleshill Town Centre', 'Coleshill Station', 'M6/M42 Junction 4', 'Amazon Fulfilment Centre', 'Hams Hall Distribution Park'],
     neighbourhoods: ['Coleshill Town Centre', 'Water Orton', 'Shustoke', 'Maxstoke', 'Over Whitacre', 'Nether Whitacre'],
     faqs: [
-      { q: 'Do you cover Coleshill and Water Orton?', a: 'Yes — both Coleshill and Water Orton are within our 15-mile coverage zone.' },
+      { q: 'Do you cover Coleshill and Water Orton?', a: 'Yes — both Coleshill and Water Orton are within our 20-mile coverage zone.' },
       { q: 'Can you help with a breakdown near the M6/M42 junction?', a: 'Yes — roadside callouts near the M6, M42 and A446 around Coleshill are something we handle regularly. Call us straight away.' },
       { q: 'How long to reach Coleshill from Coventry?', a: 'Coleshill is about 8 miles away. We typically arrive within 35–50 minutes.' },
     ],
@@ -228,12 +228,12 @@ const AREAS: Record<string, AreaData> = {
     lat: 52.6335,
     lng: -1.6930,
     distanceFromCoventry: '15 miles from Coventry',
-    description: 'Mobile tyre fitting in Tamworth, Fazeley, Amington, Wilnecote and surrounding B77–B79 postcodes. At the edge of our 15-mile coverage zone.',
-    longDescription: 'Tamworth sits at the very edge of our 15-mile coverage area and we do serve customers here. We cover Tamworth town centre, Fazeley, Amington, Wilnecote, Kettlebrook and the surrounding Staffordshire postcodes B77–B79. If you\'re in Tamworth and need mobile tyre fitting, give us a call and we\'ll do our best to reach you.',
+    description: 'Mobile tyre fitting in Tamworth, Fazeley, Amington, Wilnecote and surrounding B77–B79 postcodes. Well within our 20-mile coverage area.',
+    longDescription: 'Tamworth is about 15 miles from Coventry, well within our 20-mile coverage area. We cover Tamworth town centre, Fazeley, Amington, Wilnecote, Kettlebrook and the surrounding Staffordshire postcodes B77–B79. If you\'re in Tamworth and need mobile tyre fitting, give us a call and we\'ll do our best to reach you.',
     landmarks: ['Tamworth Town Centre', 'Tamworth Castle', 'Ventura Retail Park', 'Tamworth Station', 'Two Gates Business Park'],
     neighbourhoods: ['Tamworth Town Centre', 'Fazeley', 'Amington', 'Wilnecote', 'Kettlebrook', 'Glascote', 'Dosthill'],
     faqs: [
-      { q: 'Do you cover Tamworth even though it\'s in Staffordshire?', a: 'Yes — Tamworth is at the edge of our 15-mile radius. Call us to confirm availability for your location.' },
+      { q: 'Do you cover Tamworth even though it\'s in Staffordshire?', a: 'Yes — Tamworth is about 15 miles from Coventry, within our 20-mile coverage area.' },
       { q: 'How long to reach Tamworth from your base?', a: 'Tamworth is about 15 miles away. We typically arrive within 55–70 minutes.' },
       { q: 'Do you cover Fazeley and Amington?', a: 'Yes — Fazeley and Amington are within our regular service area around Tamworth.' },
     ],
@@ -287,7 +287,7 @@ const AREAS: Record<string, AreaData> = {
     landmarks: ['Lutterworth Town Centre', 'Lutterworth Country Park', 'M1/M6 Catthorpe Interchange', 'Amazon Fulfilment Centre', 'DIRFT Logistics Park'],
     neighbourhoods: ['Lutterworth Town Centre', 'Ullesthorpe', 'Bitteswell', 'Gilmorton', 'Cotesbach', 'Walcote', 'Shawell'],
     faqs: [
-      { q: 'Do you cover Lutterworth in Leicestershire?', a: 'Yes — Lutterworth is within our 15-mile radius from Coventry and we regularly serve the LE17 postcode area.' },
+      { q: 'Do you cover Lutterworth in Leicestershire?', a: 'Yes — Lutterworth is within our 20-mile radius from Coventry and we regularly serve the LE17 postcode area.' },
       { q: 'How long to reach Lutterworth from your base?', a: 'Lutterworth is about 13 miles away. We typically arrive within 45–60 minutes.' },
       { q: 'Can you help near the M1/M6 Catthorpe interchange?', a: 'Yes — roadside callouts near the Catthorpe interchange and surrounding roads are something we handle. Call us immediately if you\'re stranded.' },
     ],

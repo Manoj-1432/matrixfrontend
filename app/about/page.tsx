@@ -22,7 +22,7 @@ const VALUES = [
   { icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z', title: 'Fast Response', desc: 'We aim to reach you within 30–60 minutes for emergency callouts across our coverage area.' },
   { icon: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z', title: '5.0 Rated', desc: 'Consistently awarded 5 stars by our customers for professionalism, speed and value.' },
   { icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', title: '7 Days a Week', desc: 'Open Monday to Sunday including bank holidays. We work around your schedule.' },
-  { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', title: '15-Mile Coverage', desc: 'Based in Coventry with full coverage across all surrounding towns within 15 miles.' },
+  { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', title: '20-Mile Coverage', desc: 'Based in Coventry with full coverage across all surrounding towns within 20 miles.' },
 ];
 
 const PROMISE = [
@@ -70,7 +70,7 @@ export default function AboutPage() {
                   We come to you — at home, at work, or at the roadside — with everything needed to fit your tyres on the spot. Most jobs are completed in under 30 minutes per tyre.
                 </p>
                 <p>
-                  Based in Coventry, we serve all surrounding areas within 15 miles, including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley, 7 days a week.
+                  Based in Coventry, we serve all surrounding areas within 20 miles, including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley, 7 days a week.
                 </p>
               </div>
             </div>

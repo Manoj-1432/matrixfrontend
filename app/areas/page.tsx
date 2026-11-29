@@ -4,7 +4,7 @@ import ScrollToTop from '@/components/ScrollToTop';
 
 export const metadata: Metadata = {
   title: 'Areas We Cover | Mobile Tyre Fitting Coventry & Surrounding Areas | Matrix Mobile Tyres',
-  description: 'Matrix Mobile Tyres covers Coventry and all towns within 15 miles — Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth, Hinckley, Kenilworth, Solihull, Coleshill, Atherstone, Tamworth, Sutton Coldfield, Meriden and Lutterworth.',
+  description: 'Matrix Mobile Tyres covers Coventry and all towns within 20 miles — Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth, Hinckley, Kenilworth, Solihull, Coleshill, Atherstone, Tamworth, Sutton Coldfield, Meriden and Lutterworth.',
   keywords: [
     'mobile tyre fitting areas Coventry',
     'mobile tyre fitting Warwick',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/areas' },
   openGraph: {
     title: 'Areas We Cover | Matrix Mobile Tyres Coventry',
-    description: 'Mobile tyre fitting in Coventry and all towns within 15 miles — Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.',
+    description: 'Mobile tyre fitting in Coventry and all towns within 20 miles — Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.',
     url: '/areas',
   },
 };
@@ -50,7 +50,7 @@ const AREAS = [
   { name: 'Lutterworth', slug: 'lutterworth', postcodes: 'LE17', desc: 'Serving Lutterworth, Ullesthorpe and the LE17 postcode near the M1/M6 interchange.' },
   { name: 'Atherstone', slug: 'atherstone', postcodes: 'CV9', desc: 'Covering Atherstone, Mancetter, Polesworth and north Warwickshire villages.' },
   { name: 'Sutton Coldfield', slug: 'sutton-coldfield', postcodes: 'B72–B76', desc: 'Serving Sutton Coldfield, Four Oaks, Mere Green, Walmley and surrounding areas.' },
-  { name: 'Tamworth', slug: 'tamworth', postcodes: 'B77–B79', desc: 'Covering Tamworth, Fazeley, Amington and Wilnecote at the edge of our 15-mile radius.' },
+  { name: 'Tamworth', slug: 'tamworth', postcodes: 'B77–B79', desc: 'Covering Tamworth, Fazeley, Amington and Wilnecote within our 20-mile coverage area.' },
 ];
 
 const FEATURES = [
@@ -72,7 +72,7 @@ export default function AreasPage() {
           <h1 className="text-4xl lg:text-5xl font-black text-white mb-5 leading-tight">
             We cover Coventry<br />
             <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg,#34d399,#60a5fa)' }}>
-              and 15 miles around it
+              and 20 miles around it
             </span>
           </h1>
           <p className="text-blue-200/70 text-lg max-w-xl mb-8">
@@ -106,7 +106,7 @@ export default function AreasPage() {
             />
           </div>
           <p className="text-center text-xs text-slate-400 mt-3">
-            We cover Coventry and all towns within 15 miles — including Solihull, Kenilworth, Nuneaton, Rugby, Warwick, Leamington Spa, Sutton Coldfield, Tamworth, Atherstone, Hinckley, Lutterworth, Coleshill and more.
+            We cover Coventry and all towns within 20 miles — including Solihull, Kenilworth, Nuneaton, Rugby, Warwick, Leamington Spa, Sutton Coldfield, Tamworth, Atherstone, Hinckley, Lutterworth, Coleshill and more.
           </p>
         </div>
       </section>

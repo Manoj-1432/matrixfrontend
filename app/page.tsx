@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '24/7 Mobile & Emergency Tyre Fitting Coventry | Matrix Mobile Tyres',
     description:
-      'Flat tyre or puncture? We come to you 24/7 — home, work or roadside — across Coventry and 15 miles around it. No callout fee.',
+      'Flat tyre or puncture? We come to you 24/7 — home, work or roadside — across Coventry and 20 miles around it. No callout fee.',
     url: '/',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Matrix Mobile Tyres Coventry' }],
   },
@@ -52,7 +52,7 @@ const faqSchema = {
       name: 'Do you cover Coventry and surrounding areas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. We cover Coventry and all towns within 15 miles including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.',
+        text: 'Yes. We cover Coventry and all towns within 20 miles including Warwick, Leamington Spa, Rugby, Nuneaton, Bedworth and Hinckley.',
       },
     },
     {
