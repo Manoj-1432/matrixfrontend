@@ -238,11 +238,12 @@ function TyrePlaceholder() {
 const QTY_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /** One tyre in the results list: picture · details & EU label · fit date, price, quantity and basket. */
-export function TyreListItem({ t, fitFrom, onAdd, onQtyChange, cartQty }: {
+export function TyreListItem({ t, fitFrom, onAdd, onQtyChange, onBookNow, cartQty }: {
   t: TyreResult;
   fitFrom?: string | null;
   onAdd: (t: TyreResult, qty: number) => void;
   onQtyChange: (tyreId: number, qty: number) => void;
+  onBookNow: (t: TyreResult, qty: number) => void;
   cartQty: number; // 0 = not in cart
 }) {
   const imgSrc = resolveImageUrl(t.image_url);
@@ -325,18 +326,26 @@ export function TyreListItem({ t, fitFrom, onAdd, onQtyChange, cartQty }: {
             className="w-20 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-800 bg-white outline-none focus:border-blue-400 cursor-pointer">
             {(QTY_OPTIONS.includes(qty) ? QTY_OPTIONS : [...QTY_OPTIONS, qty]).map(n => <option key={n} value={n}>{n}</option>)}
           </select>
+          {/* One click: straight to choosing a fitting time for this tyre */}
           <button type="button"
-            onClick={() => { if (!inCart) onAdd(t, pickQty); }}
-            className={`flex-1 inline-flex items-center justify-center gap-2 text-sm font-bold px-4 py-2.5 rounded-xl transition-all ${inCart ? 'bg-green-600 text-white cursor-default' : 'text-white hover:-translate-y-0.5 hover:shadow-lg'}`}
-            style={inCart ? {} : { background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)' }}>
-            {inCart ? '✓ In basket' : (
-              <>
-                Add to basket
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /></svg>
-              </>
-            )}
+            onClick={() => onBookNow(t, qty)}
+            className="flex-1 inline-flex items-center justify-center gap-2 text-sm font-black px-4 py-2.5 rounded-xl text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            style={{ background: 'linear-gradient(135deg,#ea580c,#dc2626)' }}>
+            Book now
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
           </button>
         </div>
+        {/* Or collect several tyres in the basket (e.g. different front and rear sizes) */}
+        <button type="button"
+          onClick={() => { if (!inCart) onAdd(t, pickQty); }}
+          className={`w-full inline-flex items-center justify-center gap-2 text-sm font-bold px-4 py-2 rounded-xl border transition-colors ${inCart ? 'bg-green-50 border-green-300 text-green-700 cursor-default' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:text-blue-700'}`}>
+          {inCart ? '✓ In basket' : (
+            <>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /></svg>
+              Add to basket
+            </>
+          )}
+        </button>
       </div>
     </article>
   );

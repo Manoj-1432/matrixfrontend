@@ -15,7 +15,7 @@ const SERVICES = [
     accent: '#2563eb', bg: 'rgba(37,99,235,0.08)',
   },
   {
-    title: 'Same Day Fitting', href: '/booking',
+    title: 'Same Day Fitting', href: '/tyres',
     desc: "Need it done today? Call us and we'll do everything we can to fit you in.",
     icon: 'M13 10V3L4 14h7v7l9-11h-7z',
     accent: '#16a34a', bg: 'rgba(22,163,74,0.08)',

@@ -151,20 +151,26 @@ function TyresInner() {
     setCart([...removeFromCart(id)]);
   }
 
+  // Vehicle details from the reg lookup (DVLA) go with the booking, so the customer never types them
+  function vehicleQuery(): string {
+    if (!vehicleReg) return '';
+    const v = new URLSearchParams({ vehicle_registration: vehicleReg });
+    if (vehicle?.make) v.set('vehicle_make', vehicle.make);
+    if (vehicle?.model) v.set('vehicle_model', vehicle.model);
+    if (vehicle?.yearOfManufacture) v.set('vehicle_year', String(vehicle.yearOfManufacture));
+    return `&${v}`;
+  }
+
   function handleBookCart() {
     if (cart.length === 0) return;
     // Every tyre in the cart goes to the booking (id:qty pairs; prices are looked up again)
     const itemsParam = encodeBookingItems(cart.map(c => ({ tyre_id: c.tyre.id, qty: c.qty })));
-    // Vehicle details from the reg lookup (DVLA) go with the booking, so the customer never types them
-    let vehicleQuery = '';
-    if (vehicleReg) {
-      const v = new URLSearchParams({ vehicle_registration: vehicleReg });
-      if (vehicle?.make) v.set('vehicle_make', vehicle.make);
-      if (vehicle?.model) v.set('vehicle_model', vehicle.model);
-      if (vehicle?.yearOfManufacture) v.set('vehicle_year', String(vehicle.yearOfManufacture));
-      vehicleQuery = `&${v}`;
-    }
-    router.push(`/booking?items=${itemsParam}&cart=1${vehicleQuery}`);
+    router.push(`/booking?items=${itemsParam}&cart=1${vehicleQuery()}`);
+  }
+
+  // One-click "Book now" on a tyre: straight to choosing a fitting time for just this tyre
+  function handleBookNow(t: TyreResult, qty: number) {
+    router.push(`/booking?items=${encodeBookingItems([{ tyre_id: t.id, qty }])}${vehicleQuery()}`);
   }
 
   const SELECT = 'w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-700 bg-white outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 transition-all cursor-pointer';
@@ -376,7 +382,7 @@ function TyresInner() {
                 ) : (
                   <div className="flex flex-col gap-4">
                     {shownTyres.map(t => (
-                      <TyreListItem key={t.id} t={t} fitFrom={fitFrom} onAdd={handleAdd} onQtyChange={handleCartQty}
+                      <TyreListItem key={t.id} t={t} fitFrom={fitFrom} onAdd={handleAdd} onQtyChange={handleCartQty} onBookNow={handleBookNow}
                         cartQty={cart.find(c => c.tyre.id === t.id)?.qty ?? 0} />
                     ))}
                   </div>

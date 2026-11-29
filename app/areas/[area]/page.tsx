@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://matrixmobiletyres.co.uk';
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.matrixmobiletyresandautos.com';
 const PHONE = '07721570075';
 const WA = 'https://wa.me/447721570075';
 
@@ -303,25 +303,32 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
   const data = AREAS[area];
   if (!data) return {};
 
+  const title = `Mobile & Emergency Tyre Fitting ${data.name} | 24/7 | Matrix Mobile Tyres`;
+  const description = `${data.description} 24/7 emergency callouts for flat tyres and punctures — no callout fee.`;
+
   return {
-    title: `Mobile Tyre Fitting ${data.name} | Matrix Mobile Tyres`,
-    description: data.description,
+    title,
+    description,
     keywords: [
       `mobile tyre fitting ${data.name}`,
-      `mobile tyres ${data.name}`,
-      `tyre fitting at home ${data.name}`,
-      `mobile tyre fitter ${data.name}`,
       `emergency tyre fitting ${data.name}`,
+      `24 hour mobile tyre fitting ${data.name}`,
+      `mobile tyres ${data.name}`,
+      `mobile tyre fitter ${data.name}`,
+      `tyre fitting at home ${data.name}`,
+      `flat tyre ${data.name}`,
+      `puncture repair ${data.name}`,
+      `roadside tyre change ${data.name}`,
       `same day tyre fitting ${data.name}`,
-      `tyre fitting near me ${data.name}`,
+      `mobile tyre fitting near me`,
+      `emergency tyres near me`,
       `TPMS reset ${data.name}`,
-      `mobile tyre replacement ${data.name}`,
       `${data.postcodes} tyre fitting`,
     ],
     alternates: { canonical: `/areas/${data.slug}` },
     openGraph: {
-      title: `Mobile Tyre Fitting ${data.name} | Matrix Mobile Tyres`,
-      description: data.description,
+      title,
+      description,
       url: `/areas/${data.slug}`,
     },
   };
@@ -335,7 +342,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `Mobile Tyre Fitting ${data.name}`,
+    name: `Mobile & Emergency Tyre Fitting ${data.name}`,
     description: data.description,
     provider: {
       '@type': 'AutoRepair',
@@ -399,17 +406,17 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
               {data.postcodes} · {data.distanceFromCoventry}
             </span>
             <h1 className="text-4xl lg:text-5xl font-black text-white mb-5 leading-tight">
-              Mobile Tyre Fitting<br />
+              Mobile &amp; Emergency Tyre Fitting<br />
               <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg,#34d399,#60a5fa)' }}>
                 {data.name}
               </span>
             </h1>
             <p className="text-blue-200/70 text-lg max-w-xl mb-8">{data.longDescription}</p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/booking"
+              <Link href="/tyres"
                 className="inline-flex items-center justify-center gap-2 font-bold px-7 py-3.5 rounded-xl text-sm transition-all hover:-translate-y-0.5 text-white"
                 style={{ background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)' }}>
-                Book in {data.name}
+                Find Tyres &amp; Book
               </Link>
               <a href={`tel:${PHONE}`}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold px-7 py-3.5 rounded-xl text-sm transition-all border border-white/10">
@@ -430,7 +437,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
             {[
               { label: 'Postcodes', value: data.postcodes },
               { label: 'Response Time', value: '30–60 min' },
-              { label: 'Availability', value: '7 days/week' },
+              { label: 'Availability', value: '24/7' },
               { label: 'Callout Fee', value: 'Free' },
             ].map(s => (
               <div key={s.label} className="text-center">
@@ -438,6 +445,33 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
                 <p className="text-xs text-slate-400 font-medium mt-0.5">{s.label}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Emergency — 24/7 callouts in this town */}
+        <section className="py-14 px-4 bg-orange-50/60 border-b border-orange-100">
+          <div className="max-w-4xl mx-auto grid md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div>
+              <h2 className="text-2xl font-black text-slate-900 mb-3">24/7 emergency tyre fitting in {data.name}</h2>
+              <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                Flat tyre, puncture or blowout in {data.name}? Our mobile tyre fitters come to you day or night — at the roadside,
+                at home or at work — with the tyre on the van. We aim to reach you within 30–60 minutes, with no callout fee.
+              </p>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Searching for &ldquo;mobile tyre fitting near me&rdquo; or &ldquo;emergency tyres near me&rdquo; in {data.postcodes}? We cover
+                all of {data.name}. We also do{' '}
+                <Link href="/puncture-repair" className="text-blue-700 font-semibold hover:underline">puncture repair</Link>,{' '}
+                <Link href="/roadside-assistance" className="text-blue-700 font-semibold hover:underline">roadside assistance</Link> and{' '}
+                <Link href="/jump-start" className="text-blue-700 font-semibold hover:underline">jump starts</Link>.{' '}
+                <Link href="/emergency-tyre-fitting" className="text-blue-700 font-semibold hover:underline">More about emergency callouts</Link>.
+              </p>
+            </div>
+            <a href={`tel:${PHONE}`}
+              className="inline-flex items-center justify-center gap-2 text-white font-black px-7 py-4 rounded-xl text-base whitespace-nowrap shadow-lg"
+              style={{ background: 'linear-gradient(135deg,#ea580c,#dc2626)' }}>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+              Emergency? Call {PHONE}
+            </a>
           </div>
         </section>
 
@@ -521,10 +555,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
               <h2 className="text-2xl font-black mb-3">Ready to book in {data.name}?</h2>
               <p className="text-blue-200/70 text-sm mb-6">Book online in minutes or call/WhatsApp us directly. We come to you.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link href="/booking"
+                <Link href="/tyres"
                   className="inline-flex items-center justify-center gap-2 font-bold px-7 py-3.5 rounded-xl text-sm transition-all hover:-translate-y-0.5"
                   style={{ background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)' }}>
-                  Book Online
+                  Find Tyres &amp; Book
                 </Link>
                 <a href={`tel:${PHONE}`}
                   className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold px-7 py-3.5 rounded-xl text-sm border border-white/10 transition-all">

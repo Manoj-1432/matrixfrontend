@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { api, type Slot, type CheckoutConfig } from '@/lib/api';
 import { parseBookingItems, encodeBookingItems, useBookingTyres, tyreBrand, tyreSizeLabel, type BookingLine } from '@/lib/bookingItems';
 import BookingProgress from '@/components/BookingProgress';
@@ -41,7 +42,12 @@ function BookingInner() {
     Promise.all([
       api.get<{ slots: Slot[] }>('/api/public/slots'),
       api.get<CheckoutConfig>('/api/public/checkout-config'),
-    ]).then(([sData]) => setAllSlots(sData.slots ?? []));
+    ]).then(([sData, cfg]) => {
+      setAllSlots(sData.slots ?? []);
+      // Open on the first date that has a free slot, so the customer just taps a time
+      if (cfg?.next_fitting_date) pickDate(cfg.next_fitting_date);
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const dates = Array.from({ length: DAYS_AHEAD }, (_, i) => {
@@ -99,6 +105,25 @@ function BookingInner() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
+        {/* No tyres chosen yet — send them to the tyre search first (otherwise checkout can't price it) */}
+        {lines.length === 0 && (
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+            <div>
+              <p className="font-bold text-amber-900">First, choose your tyres</p>
+              <p className="text-sm text-amber-800 mt-0.5">Enter your reg or tyre size to see prices — then pick a fitting time.</p>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              <Link href="/tyres" className="inline-flex items-center justify-center text-white font-bold px-5 py-2.5 rounded-xl text-sm"
+                style={{ background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)' }}>
+                Find My Tyres
+              </Link>
+              <a href={`tel:${PHONE}`} className="inline-flex items-center justify-center bg-white border border-amber-300 text-amber-900 font-bold px-5 py-2.5 rounded-xl text-sm">
+                Call Us
+              </a>
+            </div>
+          </div>
+        )}
+
         {/* Tyre summary — one row per tyre type in the cart */}
         {lines.length > 0 && (
           <div className="bg-white border border-slate-100 rounded-2xl p-5 mb-6 shadow-sm">
@@ -234,7 +259,7 @@ function BookingInner() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
             Back
           </button>
-          <button disabled={!selectedDate || !selectedSlot} onClick={proceed}
+          <button disabled={!selectedDate || !selectedSlot || lines.length === 0} onClick={proceed}
             className="flex items-center gap-2 text-white font-bold px-8 py-3 rounded-xl text-sm transition-all hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0"
             style={{ background: 'linear-gradient(135deg,#1e3a8a,#4f46e5)', boxShadow: '0 4px 16px rgba(79,70,229,0.3)' }}>
             Continue to Checkout
