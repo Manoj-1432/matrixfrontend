@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import CartButton from '@/components/CartButton';
 
 const PHONE = '07721570075';
 const WA = 'https://wa.me/447721570075';
@@ -79,7 +80,7 @@ export default function Navbar() {
             <Image src="/logo.png" alt="Matrix Mobile Tyres" width={280} height={112} className="h-20 w-auto object-contain" priority />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {LINKS.map(l => {
               const active = pathname === l.href;
               return (
@@ -92,14 +93,15 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <a href={`tel:${PHONE}`}
-              className="flex items-center gap-2 text-[13px] font-semibold text-slate-700 hover:text-[#0d1b3e] transition-colors px-3 py-2 rounded-lg hover:bg-slate-50">
+              className="hidden 2xl:flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap text-slate-700 hover:text-[#0d1b3e] transition-colors px-3 py-2 rounded-lg hover:bg-slate-50">
               <svg className="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
               </svg>
               {PHONE}
             </a>
+            <CartButton />
             {customerName ? (
               <Link href="/account"
                 className="flex items-center gap-2 text-[13px] font-semibold text-slate-700 hover:text-[#0d1b3e] px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">
@@ -110,19 +112,21 @@ export default function Navbar() {
               </Link>
             ) : (
               <Link href="/login"
-                className="text-[13px] font-semibold text-slate-700 hover:text-[#0d1b3e] px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">
+                className="text-[13px] font-semibold whitespace-nowrap text-slate-700 hover:text-[#0d1b3e] px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">
                 Sign In
               </Link>
             )}
             <Link href="/tyres"
-              className="text-white text-[13px] font-bold px-5 py-2.5 rounded-xl hover:-translate-y-0.5 transition-all duration-200 shadow-md shadow-blue-900/20 hover:shadow-lg hover:shadow-blue-900/30"
+              className="text-white text-[13px] font-bold whitespace-nowrap px-5 py-2.5 rounded-xl hover:-translate-y-0.5 transition-all duration-200 shadow-md shadow-blue-900/20 hover:shadow-lg hover:shadow-blue-900/30"
               style={{ background: 'linear-gradient(135deg, #1e3a8a, #4f46e5)' }}>
               Get a Quote
             </Link>
           </div>
 
+          {/* Basket on phones and tablets, next to the menu button */}
+          <CartButton className="xl:hidden ml-auto mr-1" />
           <button
-            className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+            className="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -136,7 +140,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden border-t border-slate-100 bg-white px-4 pb-5 pt-2 shadow-xl">
+          <div className="xl:hidden border-t border-slate-100 bg-white px-4 pb-5 pt-2 shadow-xl">
             <div className="flex flex-col gap-0.5 mb-4">
               {LINKS.map(l => (
                 <Link key={l.href} href={l.href} onClick={() => setOpen(false)}

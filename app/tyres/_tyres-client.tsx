@@ -4,7 +4,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { api, type TyreResult, type VehicleLookupResult, type SearchOptions, type CheckoutConfig } from '@/lib/api';
 import ScrollToTop from '@/components/ScrollToTop';
-import { addToCart, getCart, updateQty, removeFromCart, clearCart, cartTotal, type CartItem } from '@/lib/cart';
+import { addToCart, getCart, updateQty, removeFromCart, clearCart, cartTotal, CART_OPEN_EVENT, type CartItem } from '@/lib/cart';
 import { encodeBookingItems } from '@/lib/bookingItems';
 import { TyreListItem, TyreFilterBar, applyTyreFilters, NO_FILTERS, resolveImageUrl, getBrandName, getSizeLabel, type TyreFilters } from './_tyre-list';
 
@@ -22,7 +22,15 @@ function TyresInner() {
   const [rim, setRim] = useState('');
   const [speed, setSpeed] = useState('');
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [showCart, setShowCart] = useState(false);
+  // Opened straight away when arriving from the menu basket icon (?cart=open)
+  const [showCart, setShowCart] = useState(() => params.get('cart') === 'open');
+
+  // The menu basket icon opens the basket directly when already on this page
+  useEffect(() => {
+    const open = () => setShowCart(true);
+    window.addEventListener(CART_OPEN_EVENT, open);
+    return () => window.removeEventListener(CART_OPEN_EVENT, open);
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -12,8 +12,23 @@ export function getCart(): CartItem[] {
   try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return []; }
 }
 
+/** Fired on this page whenever the cart changes (the menu basket icon listens for it). */
+export const CART_EVENT = 'matrix-cart-change';
+/** Asks the tyre page to open its basket panel (menu icon clicked while on that page). */
+export const CART_OPEN_EVENT = 'matrix-cart-open';
+
+function notifyCartChange() {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CART_EVENT));
+}
+
 export function saveCart(items: CartItem[]) {
   localStorage.setItem(KEY, JSON.stringify(items));
+  notifyCartChange();
+}
+
+/** Total number of tyres in the cart. */
+export function cartCount(items: CartItem[] = getCart()): number {
+  return items.reduce((n, i) => n + (Number(i.qty) || 0), 0);
 }
 
 export function addToCart(tyre: TyreResult, qty = 1): CartItem[] {
@@ -42,6 +57,7 @@ export function removeFromCart(tyreId: number): CartItem[] {
 
 export function clearCart() {
   localStorage.removeItem(KEY);
+  notifyCartChange();
 }
 
 export function cartTotal(items: CartItem[]): number {
